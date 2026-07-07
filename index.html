@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindClass - Inclusión Educativa con IA</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="material-icons-round logo-icon">psychology</span>
+                <div>
+                    <h1>KindClass</h1>
+                    <p>Inclusión con Inteligencia Artificial</p>
+                </div>
+            </div>
+            <div class="profile-menu-container">
+                <span class="material-icons-round profile-icon" id="profile-icon-btn">account_circle</span>
+                
+                <div id="user-dropdown" class="user-dropdown hidden">
+                    <div class="dropdown-header">
+                        <h4>Prof. Alejandro Ramos</h4>
+                        <p>ID: Docente-2026</p>
+                    </div>
+                    <hr class="dropdown-divider">
+                    <ul class="dropdown-menu-list">
+                        <li class="dropdown-item" data-action="cuenta">
+                            <span class="material-icons-round">manage_accounts</span>
+                            <span>Mi Cuenta</span>
+                        </li>
+                        <li class="dropdown-item" data-action="configuraciones">
+                            <span class="material-icons-round">settings</span>
+                            <span>Configuraciones</span>
+                        </li>
+                        <li class="dropdown-item" data-action="soporte">
+                            <span class="material-icons-round">support_agent</span>
+                            <span>Soporte Técnico</span>
+                        </li>
+                        <li class="dropdown-item" data-action="ayuda">
+                            <span class="material-icons-round">help_outline</span>
+                            <span>Ayudas y FAQ</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            
+            <div id="view-adapt" class="app-view">
+                <section class="welcome-banner">
+                    <h2>Hola, Docente ✨</h2>
+                    <p>Adapta tus materiales didácticos en segundos y reduce tu sobrecarga laboral.</p>
+                </section>
+
+                <section class="form-section">
+                    <h3>Configurar Adaptación</h3>
+                    
+                    <div class="input-group">
+                        <label for="student-nee">
+                            <span class="material-icons-round">accessibility_new</span> Condición / NEE Principal
+                        </label>
+                        <select id="student-nee">
+                            <option value="" disabled selected>Selecciona la condición...</option>
+                            <option value="visual">Discapacidad Visual</option>
+                            <option value="auditive">Discapacidad Auditiva / Sordera</option>
+                            <option value="motor">Discapacidad Motriz</option>
+                            <option value="cognitive">Discapacidad Cognitiva / DI</option>
+                        </select>
+                    </div>
+
+                    <div class="detailed-settings">
+                        <div class="input-group half">
+                            <label for="student-level">
+                                <span class="material-icons-round">school</span> Nivel Educativo
+                            </label>
+                            <select id="student-level">
+                                <option value="inicial">Inicial (3-5 años)</option>
+                                <option value="primaria-b" selected>Primaria Baja (1°-3°)</option>
+                                <option value="primaria-a">Primaria Alta (4°-6°)</option>
+                                <option value="secundaria">Secundaria / Media</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group half">
+                            <label for="accessibility-preset">
+                                <span class="material-icons-round">spellcheck</span> Tipo de Apoyo
+                            </label>
+                            <select id="accessibility-preset">
+                                <option value="standard">Estándar Asistido</option>
+                                <option value="dyslexia">Formato Dislexia OpenDys</option>
+                                <option value="high-contrast">Contraste Alto Reforzado</option>
+                                <option value="pictos-only">Priorizar Pictogramas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="activity-type">
+                            <span class="material-icons-round">description</span> Tipo de Material Original
+                        </label>
+                        <select id="activity-type">
+                            <option value="reading">Lectura o Ficha de Trabajo</option>
+                            <option value="exam">Examen o Evaluación</option>
+                            <option value="game">Actividad / Dinámica de Clase</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="label-with-action">
+                            <label for="raw-content">
+                                <span class="material-icons-round">edit_note</span> Contenido Original
+                            </label>
+                            <button type="button" id="btn-camera" class="action-trigger-btn">
+                                <span class="material-icons-round">photo_camera</span> Escanear Ficha Física
+                            </button>
+                        </div>
+                        <textarea id="raw-content" rows="4" placeholder="Pega aquí el texto de tu ficha, las preguntas del examen o usa la cámara para escanear una hoja física..."></textarea>
+                    </div>
+
+                    <div id="camera-stream-container" class="camera-stream-container hidden">
+                        <video id="camera-video" autoplay playsinline></video>
+                        <canvas id="camera-canvas" class="hidden"></canvas>
+                        <div class="camera-overlay-actions">
+                            <button type="button" id="btn-capture-snapshot" class="btn-capture">
+                                <span class="material-icons-round">circle</span>
+                            </button>
+                            <button type="button" id="btn-close-camera" class="btn-close-view">
+                                <span class="material-icons-round">close</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btn-generate" class="btn-primary">
+                        <span class="material-icons-round">auto_awesome</span> Generar Material Adaptado
+                    </button>
+                </section>
+
+                <section id="result-section" class="result-section hidden">
+                    <div class="result-header">
+                        <h3><span class="material-icons-round">celebration</span> ¡Material Generado con IA!</h3>
+                        <span class="badge" id="badge-type">Visual</span>
+                    </div>
+                    
+                    <div class="result-card printable-area">
+                        <div id="output-content" class="output-content">
+                            </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="window.print()">
+                            <span class="material-icons-round">print</span> Imprimir / PDF
+                        </button>
+                        <button class="btn-secondary" id="btn-open-docs">
+                            <span class="material-icons-round">open_in_new</span> Abrir Google Docs
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <div id="view-guides" class="app-view hidden">
+                <section class="form-section">
+                    <h3><span class="material-icons-round">folder</span> Historial de Guías Generadas</h3>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px;">Accede directamente a tus documentos específicos en Google Docs.</p>
+                    <div id="guides-list" class="guides-list">
+                        <p class="empty-msg">Aún no has generado ninguna guía en esta sesión.</p>
+                    </div>
+                </section>
+            </div>
+
+            <div id="view-training" class="app-view hidden">
+                <section class="form-section">
+                    <h3><span class="material-icons-round">school</span> Centro de Capacitación Express</h3>
+                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:15px;">Especialízate con micro-recursos rápidos sobre inclusión:</p>
+                    
+                    <div class="training-container">
+                        <div class="training-card" data-url="https://edu.google.com/">
+                            <span class="material-icons-round">menu_book</span>
+                            <div>
+                                <h4>Curso: Estrategias de Lectura Fácil</h4>
+                                <p>Aprende a estructurar textos para alumnos con DI.</p>
+                            </div>
+                        </div>
+                        <div class="training-card" data-url="https://www.w3.org/WAI/fundamentals/accessibility-intro/es">
+                            <span class="material-icons-round">hearing</span>
+                            <div>
+                                <h4>Introducción a la Accesibilidad Digital</h4>
+                                <p>Pautas esenciales para discapacidades auditivas y visuales.</p>
+                            </div>
+                        </div>
+                        <div class="training-card" data-url="https://support.google.com/docs/answer/6138002">
+                            <span class="material-icons-round">mic</span>
+                            <div>
+                                <h4>Herramientas de Dictado por Voz</h4>
+                                <p>Capacitación en el uso de herramientas asistivas de Google.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="#" id="nav-adapt" class="nav-item active">
+                <span class="material-icons-round">auto_awesome</span>
+                <span>Adaptar</span>
+            </a>
+            <a href="#" id="nav-guides" class="nav-item">
+                <span class="material-icons-round">folder</span>
+                <span>Mis Guías</span>
+            </a>
+            <a href="#" id="nav-training" class="nav-item">
+                <span class="material-icons-round">school</span>
+                <span>Capacitación</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
